@@ -2,7 +2,9 @@
 
 # vsphere-schema
 ---
-`vsphere-schema` is a collection of vSphere API schemas in JSON format along with a few methods to navigate the schema. Versions `2.5` - `6.0` are currently included. All data has been scraped from `VMware` provided documentation.
+`vsphere-schema` is a collection of vSphere API schemas in JSON format along with a few methods to navigate the schema. Versions `2.5` - `6.0` are currently included. All data has been scraped from `VMware` provided documentation and compiled using [`vsphere-doc-scrape`](https://github.com/bhoriuchi/vsphere-doc-scrape).
+
+---
 
 ### Format
 
@@ -22,6 +24,34 @@ vSphere Objects are stored in the following format
             * **`required`** `{boolean}` - If the parameter is required
             * **`type`** `{string}` - Type name
         * **`returns`** `{string | none}` - Type returned by the method
+
+### API
+
+##### .getSchema(`version`)
+A simple method to get a specific schema<br>
+**`Parameters`**
+* `version` `{string}` - API version `2.5` - `6.0`
+
+**`Returns`** `{Object}` - The schema object
+
+##### .hasMethod(`version`, `type`, `method`)
+Check if a method exists<br>
+**`Parameters`**
+* `version` `{string}` - API version `2.5` - `6.0`
+* `type` `{string}` - Type name
+* `method` `{string}` - Method name
+
+**`Returns`** `{boolean}` - Whether the method exists
+
+##### .hasProperty(`version`, `type`, `property`)
+Check if a method exists<br>
+**`Parameters`**
+* `version` `{string}` - API version `2.5` - `6.0`
+* `type` `{string}` - Type name
+* `property` `{string}` - Property name
+
+**`Returns`** `{boolean}` - Whether the property exists
+
 
 ### Usage
 
