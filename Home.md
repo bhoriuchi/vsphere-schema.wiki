@@ -8,38 +8,20 @@
 
 vSphere Objects are stored in the following format
 
-```js
-
-{
-    ObjectName: {
-        type: 'Object Type Name',
-        properties: {
-            propertyName1: 'Property Type String',
-            propertyName2: {
-                type: 'Object Type Name',
-                properties: {
-                    ....
-                },
-                methods: {
-                    ....
-                }
-            },
-            ...
-        },
-        methods: {
-            methodName1: {
-                params: {
-                    param1: 'Param Type String',
-                    ...
-                },
-                returns: 'Return Type String'
-            },
-            ....
-        }
-    }
-}
-
-```
+**`<Version>`** `{Object}` - API version, keyed on the version string `2.5` - `6.0`
+  * **`<Type Name>`**
+    * **`type`** `{string}` - Name of the type
+    * [**`inherits`**] `{string}` - The name of the type that this Type inherits from
+    * **`properties`** `{Object}` - Hash of properties and their types
+      * [**`<Property Name>`**] `{Object | string}` - Either an XML data type string or a Type object
+    * **`methods`** `{Object}` - Hash of methods
+      * [**`<Method Name>`**] `{Object}` - Method object
+        * [**`deprecated`**] `{string | boolean}` - Name of the replacement method or if true completely removed
+        * **`params`** {Object} - Parameter hash
+          * **`<Param Name>`** `{Object}` - Parameter object
+            * **`required`** `{boolean}` - If the parameter is required
+            * **`type`** `{string}` - Type name
+        * **`returns`** `{string | none}` - Type returned by the method
 
 ### Usage
 
